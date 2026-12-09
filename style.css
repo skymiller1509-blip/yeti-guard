@@ -1,34 +1,212 @@
-:root { color-scheme: dark; --bg: #08142a; --card: #10284d; --ice: #5aa9e6; --text: #eaf4ff; }
+/* Yeti Guard — really fun edition. Fonts are self-hosted in fonts/ so the
+   chunky Bungee title shows everywhere, even offline.
+   Verdict colours stay loud and clear: OK green, CAUTION amber, AVOID red. */
+@font-face {
+  font-family: "Bungee"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("fonts/bungee-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("fonts/nunito-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("fonts/nunito-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("fonts/nunito-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito"; font-style: normal; font-weight: 800; font-display: swap;
+  src: url("fonts/nunito-800.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: dark;
+  --navy: #14213d;
+  --ink: #14213d;
+  --paper: #fffdf6;
+  --ice: #38bdf8;
+  --ice-deep: #1d4ed8;
+  --pop: #ff9f1c;
+  --pink: #ff5d8f;
+  --ok: #22a35a;
+  --warn: #d97706;
+  --bad: #dc2626;
+}
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; line-height: 1.45; }
-header, main { max-width: 760px; margin: 0 auto; padding: 0 16px; }
-header { padding-top: 20px; }
-h1 { margin: 0; font-size: 2rem; }
-.tag { opacity: .8; margin-top: 4px; }
-.card { background: var(--card); border-radius: 14px; padding: 16px; margin: 14px 0; }
-label { display: block; margin: 8px 0; font-size: .92rem; }
-label.inline { display: flex; gap: 8px; align-items: center; }
-input, select { display: block; width: 100%; margin-top: 4px; padding: 9px; border-radius: 8px; border: 1px solid #3a6aa8; background: #0b1d3a; color: #fff; font: inherit; }
-input[type=checkbox] { width: auto; display: inline; margin: 0; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Nunito", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  background:
+    radial-gradient(circle at 88% 6%, rgba(255, 93, 143, .35) 0, transparent 34%),
+    radial-gradient(circle at 6% 88%, rgba(56, 189, 248, .35) 0, transparent 36%),
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, .16) 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 8%, rgba(255, 255, 255, .14) 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 62%, rgba(255, 255, 255, .12) 0 2px, transparent 3px),
+    radial-gradient(circle at 30% 78%, rgba(255, 255, 255, .12) 0 2px, transparent 3px),
+    linear-gradient(165deg, #0a1230 0%, #123a6b 48%, #155e9c 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+/* Falling snowflakes — pure decoration, one gentle motion. */
+.snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.snow span { position: absolute; top: -8%; color: rgba(255, 255, 255, .85); animation: fall linear infinite; }
+.snow span:nth-child(1) { left: 6%; font-size: 1.1rem; animation-duration: 11s; animation-delay: 0s; }
+.snow span:nth-child(2) { left: 22%; font-size: .8rem; animation-duration: 14s; animation-delay: 3s; }
+.snow span:nth-child(3) { left: 41%; font-size: 1.3rem; animation-duration: 9s; animation-delay: 1s; }
+.snow span:nth-child(4) { left: 58%; font-size: .9rem; animation-duration: 13s; animation-delay: 5s; }
+.snow span:nth-child(5) { left: 74%; font-size: 1.2rem; animation-duration: 10s; animation-delay: 2s; }
+.snow span:nth-child(6) { left: 90%; font-size: .8rem; animation-duration: 15s; animation-delay: 4s; }
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  8% { opacity: 1; }
+  100% { transform: translateY(110vh) rotate(220deg); opacity: .6; }
+}
+header, main { max-width: 780px; margin: 0 auto; padding: 0 16px; position: relative; z-index: 1; }
+header { padding-top: 30px; text-align: center; }
+.yeti { font-size: 5rem; line-height: 1; animation: float 3s ease-in-out infinite; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .4)); }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-12px) rotate(3deg); } }
+h1 {
+  margin: 6px 0 0;
+  font-family: "Bungee", "Nunito", system-ui, sans-serif;
+  font-size: 3.4rem;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 4px 0 var(--ice-deep), 0 8px 22px rgba(0, 0, 0, .4);
+}
+h1 .guard {
+  background: linear-gradient(90deg, #7dd3fc, #38bdf8 40%, #ff5d8f 90%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 4px 0 rgba(29, 78, 216, .9));
+}
+.tag { color: #e0f2fe; margin: 12px auto 0; max-width: 58ch; font-weight: 700; font-size: 1.08rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+.chips span {
+  background: rgba(255, 255, 255, .14); color: #fff; font-weight: 800; font-size: .88rem;
+  padding: 7px 14px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, .35);
+  backdrop-filter: blur(2px);
+}
+.card {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 24px;
+  padding: 22px;
+  margin: 18px 0;
+  border: 3px solid #bae6fd;
+  box-shadow: 0 12px 32px rgba(2, 12, 40, .4);
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: ""; display: block; height: 8px; margin: -22px -22px 16px;
+  background: linear-gradient(90deg, var(--ice), #a78bfa, var(--pink), var(--pop));
+}
+h2, h3 { font-family: "Bungee", "Nunito", system-ui, sans-serif; color: var(--navy); }
+h2 { font-size: 1.3rem; margin: 14px 0 6px; }
+h3 { font-size: .95rem; margin: 18px 0 6px; }
+label { display: block; margin: 10px 0; font-size: .95rem; font-weight: 800; color: var(--navy); }
+label.inline { display: flex; gap: 8px; align-items: center; font-weight: 700; }
+input, select {
+  display: block; width: 100%; margin-top: 6px; padding: 12px;
+  border-radius: 14px; border: 2px solid #93c5fd; background: #eff6ff;
+  color: var(--ink); font: inherit; font-weight: 700;
+}
+input:focus, select:focus { outline: 3px solid var(--pop); outline-offset: 1px; border-color: var(--pop); }
+input[type=checkbox] { width: auto; display: inline; margin: 0; accent-color: var(--pop); }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-button { padding: 9px 14px; border-radius: 8px; border: 0; background: var(--ice); color: #08142a; font-weight: 700; cursor: pointer; font: inherit; font-weight: 700; }
+button {
+  padding: 12px 18px; border-radius: 999px; border: 0; cursor: pointer;
+  font: inherit; font-weight: 800; color: #fff;
+  background: linear-gradient(90deg, var(--pop), var(--pink));
+  box-shadow: 0 4px 0 #c2410c, 0 8px 18px rgba(0, 0, 0, .25);
+  transition: transform .12s ease;
+}
+button:hover { transform: translateY(-2px) scale(1.02); }
+button:active { transform: translateY(2px) scale(.98); box-shadow: 0 2px 0 #c2410c; }
 button:disabled { opacity: .5; }
-.examples { margin: 10px 0; font-size: .9rem; }
-.examples button { background: #1d3f70; color: var(--text); padding: 4px 10px; margin: 2px; font-weight: 500; }
-.verdict { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 800; letter-spacing: .05em; }
-.verdict.OK { background: #1f8a4c; }
-.verdict.CAUTION { background: #c98a12; }
-.verdict.AVOID { background: #c0392b; }
-.flags li { margin: 6px 0; }
-.sev { font-size: .75rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; margin-right: 6px; text-transform: uppercase; }
-.sev.critical, .sev.high { background: #c0392b; }
-.sev.medium { background: #c98a12; }
-.sev.low { background: #3a6aa8; }
-.sev.info { background: #1f8a4c; }
-dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: .92rem; }
-dt { opacity: .7; }
-dd { margin: 0; word-break: break-all; }
-.muted { opacity: .7; font-size: .88rem; }
-.disclaimer { opacity: .6; font-size: .8rem; margin-bottom: 30px; }
-a { color: #9cd2ff; }
-@media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+#go {
+  font-family: "Bungee", "Nunito", system-ui, sans-serif;
+  font-size: 1.25rem; letter-spacing: .03em; width: 100%; margin-top: 10px;
+  position: relative; overflow: hidden;
+}
+#go::after {
+  content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent);
+  animation: shine 2.8s ease-in-out infinite;
+}
+@keyframes shine { 0% { left: -80%; } 55%, 100% { left: 130%; } }
+.examples { margin: 14px 0 4px; font-size: .95rem; font-weight: 800; color: var(--navy); }
+.examples button {
+  background: #dbeafe; color: var(--navy); padding: 7px 16px; margin: 3px;
+  font-weight: 800; box-shadow: none;
+}
+.examples button:hover { background: var(--ice); color: #fff; }
+.wisdom {
+  text-align: center; color: #e0f2fe; font-weight: 700; font-style: italic;
+  font-size: .95rem; margin: 4px 0 18px;
+}
+.yeti-says { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+#yeti-face { font-size: 2.9rem; line-height: 1; flex-shrink: 0; }
+#yeti-face.react { animation: wiggle .55s ease; }
+@keyframes wiggle {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-10deg) scale(1.15); }
+  55% { transform: rotate(8deg) scale(1.1); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+#yeti-line {
+  margin: 0; background: #dbeafe; color: var(--navy); font-weight: 800;
+  padding: 10px 14px; border-radius: 16px; border-bottom-left-radius: 4px;
+  border: 2px solid #93c5fd; font-size: 1.02rem;
+}
+.verdict {
+  display: inline-block; padding: 10px 24px; border-radius: 999px;
+  font-family: "Bungee", "Nunito", system-ui, sans-serif; font-size: 1.4rem; color: #fff;
+  animation: pop .35s cubic-bezier(.2, 1.6, .4, 1) both;
+}
+@keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.verdict.OK { background: var(--ok); }
+.verdict.CAUTION { background: var(--warn); }
+.verdict.AVOID { background: var(--bad); }
+#result:has(.verdict.OK) { border-color: var(--ok); box-shadow: 0 0 0 5px rgba(34, 163, 90, .3), 0 12px 32px rgba(2, 12, 40, .4); }
+#result:has(.verdict.CAUTION) { border-color: var(--warn); box-shadow: 0 0 0 5px rgba(217, 119, 6, .3), 0 12px 32px rgba(2, 12, 40, .4); }
+#result:has(.verdict.AVOID) { border-color: var(--bad); box-shadow: 0 0 0 5px rgba(220, 38, 38, .3), 0 12px 32px rgba(2, 12, 40, .4); }
+#explanation { font-weight: 800; font-size: 1.08rem; }
+.flags { padding-left: 4px; list-style: none; }
+.flags li {
+  margin: 8px 0; padding: 11px 13px; border-radius: 14px;
+  background: #fff1f2; border: 2px solid #fecdd3; font-weight: 700;
+}
+.sev { font-size: .72rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; margin-right: 8px; text-transform: uppercase; color: #fff; }
+.sev.critical, .sev.high { background: var(--bad); }
+.sev.medium { background: var(--warn); }
+.sev.low { background: #0284c7; }
+.sev.info { background: var(--ok); }
+#checks { padding-left: 4px; list-style: none; }
+#checks li { margin: 6px 0; font-weight: 700; }
+#checks li::before { content: "\2713  "; color: var(--ok); font-weight: 800; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: .95rem; }
+dt { font-weight: 800; color: #475569; }
+dd { margin: 0; word-break: break-all; font-weight: 700; }
+.muted { color: #475569; font-size: .9rem; }
+.disclaimer { color: #cbd5e1; font-size: .82rem; margin-bottom: 32px; text-align: center; }
+a { color: var(--ice); }
+details.card summary { font-family: "Bungee", "Nunito", system-ui, sans-serif; font-size: .95rem; color: var(--navy); cursor: pointer; }
+@media (max-width: 520px) {
+  .row { grid-template-columns: 1fr; }
+  h1 { font-size: 2.5rem; }
+  .yeti { font-size: 4rem; }
+  body { font-size: 16px; }
+  .snow span:nth-child(2), .snow span:nth-child(5) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yeti, #go::after, .verdict, .snow span, #yeti-face.react { animation: none; }
+  button:hover { transform: none; }
+}
