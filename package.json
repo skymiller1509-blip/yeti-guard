@@ -1,0 +1,13 @@
+{
+  "name": "yeti-guard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Read-only AI risk checker for Sui tokens and planned swaps",
+  "scripts": {
+    "test": "node --test test/risk.test.mjs",
+    "smoke": "node scripts/live-smoke.mjs",
+    "start": "npx --yes serve ."
+  },
+  "license": "MIT"
+}
