@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yeti Guard - check a Sui trade before you make it</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Yeti Guard</h1>
+    <p class="tag">Paste a Sui coin type. Get red flags and a plain-language verdict before you trade. Read-only: no wallet, no trading.</p>
+  </header>
+
+  <main>
+    <form id="check-form" class="card">
+      <label>Coin type
+        <input id="coin" required spellcheck="false" placeholder="0x...::module::SYMBOL" />
+      </label>
+      <div class="row">
+        <label>I plan to
+          <select id="side"><option value="buy">buy</option><option value="sell">sell</option></select>
+        </label>
+        <label>Trade size (USD, optional)
+          <input id="amount" type="number" min="0" step="any" placeholder="250" />
+        </label>
+      </div>
+      <div class="examples">Try:
+        <button type="button" data-coin="0x2::sui::SUI">SUI</button>
+        <button type="button" data-coin="0xdeeb7a4662eec9f2f3def03fb937a663dddaa2e215b8078a284d026b7946c270::deep::DEEP">DEEP</button>
+        <button type="button" id="fresh">a brand-new pool</button>
+      </div>
+      <button id="go" type="submit">Check it</button>
+    </form>
+
+    <section id="result" class="card" hidden>
+      <div id="verdict" class="verdict"></div>
+      <h2 id="headline"></h2>
+      <p id="explanation"></p>
+      <ul id="checks"></ul>
+      <h3>Red flags found by the rules</h3>
+      <ul id="flags" class="flags"></ul>
+      <h3>Key facts</h3>
+      <dl id="facts"></dl>
+      <p id="notes" class="muted"></p>
+    </section>
+
+    <details class="card" id="settings">
+      <summary>AI explanation settings (optional)</summary>
+      <p class="muted">Without a key you still get the full rule-based verdict. With a key, an AI model rewrites it in plain words. It cannot change the verdict.</p>
+      <label>Mode
+        <select id="mode">
+          <option value="direct">Use my own key (sent from this browser straight to the provider)</option>
+          <option value="proxy">Use this site's server (/api/explain)</option>
+        </select>
+      </label>
+      <label>API base URL (any OpenAI-compatible provider)
+        <input id="base" value="https://api.openai.com/v1" spellcheck="false" />
+      </label>
+      <label>Model
+        <input id="model" value="gpt-4o-mini" spellcheck="false" />
+      </label>
+      <label>API key
+        <input id="key" type="password" autocomplete="off" placeholder="sk-..." />
+      </label>
+      <label class="inline"><input id="remember" type="checkbox" /> Remember the key on this device</label>
+      <button type="button" id="save">Save settings</button>
+    </details>
+
+    <p class="disclaimer">Yeti Guard is an educational tool, not financial advice. It reads public data that can be late or wrong and cannot catch every scam. Never trade more than you can afford to lose. Fan project; not affiliated with or endorsed by Lofi, Sui, GeckoTerminal or DexScreener.</p>
+  </main>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
