@@ -7,9 +7,12 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="snow" aria-hidden="true"><span>&#10052;</span><span>&#10052;</span><span>&#10052;</span><span>&#10052;</span><span>&#10052;</span><span>&#10052;</span></div>
   <header>
-    <h1>Yeti Guard</h1>
-    <p class="tag">Paste a Sui coin type. Get red flags and a plain-language verdict before you trade. Read-only: no wallet, no trading.</p>
+    <div class="yeti" aria-hidden="true">&#x26C4;</div>
+    <h1>Yeti <span class="guard">Guard</span></h1>
+    <p class="tag">The yeti sniffs out bad trades before you make them. Paste a Sui coin type, get red flags and a plain-language verdict. Read-only: no wallet, no trading.</p>
+    <div class="chips"><span>&#128269; No wallet needed</span><span>&#128214; Plain English verdicts</span><span>&#128065; Read-only, never trades</span></div>
   </header>
 
   <main>
@@ -25,15 +28,17 @@
           <input id="amount" type="number" min="0" step="any" placeholder="250" />
         </label>
       </div>
-      <div class="examples">Try:
+      <div class="examples">Try these, if you dare:
         <button type="button" data-coin="0x2::sui::SUI">SUI</button>
         <button type="button" data-coin="0xdeeb7a4662eec9f2f3def03fb937a663dddaa2e215b8078a284d026b7946c270::deep::DEEP">DEEP</button>
         <button type="button" id="fresh">a brand-new pool</button>
       </div>
       <button id="go" type="submit">Check it</button>
     </form>
+    <p class="wisdom">Yeti wisdom: if the top 10 wallets own the whole mountain, you are not early. You are the exit.</p>
 
     <section id="result" class="card" hidden>
+      <div class="yeti-says"><span id="yeti-face" aria-hidden="true">&#x26C4;</span><p id="yeti-line"></p></div>
       <div id="verdict" class="verdict"></div>
       <h2 id="headline"></h2>
       <p id="explanation"></p>
