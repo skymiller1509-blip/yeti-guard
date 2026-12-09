@@ -60,7 +60,7 @@ $('check-form').addEventListener('submit', async (e) => {
   const trade = amount > 0 ? { side: $('side').value, amountUsd: amount } : null;
 
   $('go').disabled = true;
-  $('go').textContent = 'Checking...';
+  $('go').textContent = 'Sniffing...';
   try {
     const data = await gather(coinType);
     const report = analyze({ coinType, meta: data.meta, metaUnavailable: data.metaFailed, pools: data.pools, info: data.info, trade });
@@ -86,6 +86,22 @@ $('check-form').addEventListener('submit', async (e) => {
 
 function render(report, data, ai) {
   $('result').hidden = false;
+  // The yeti reacts to the verdict — his face and one-liner, never the facts.
+  // Guarded so a reaction failure can never break the verdict itself.
+  try {
+    const REACTIONS = {
+      OK: ['\u{1F60E}', 'Smells clean. The yeti approves.'],
+      CAUTION: ['\u{1F928}', 'Hmm. The yeti smells something fishy here. Read the flags below.'],
+      AVOID: ['\u{1F631}', 'NOPE. The yeti is already running. You should too.'],
+    };
+    const [face, line] = REACTIONS[report.verdict] || ['\u26C4', ''];
+    const faceEl = $('yeti-face');
+    faceEl.textContent = face;
+    $('yeti-line').textContent = line;
+    faceEl.classList.remove('react');
+    void faceEl.offsetWidth;
+    faceEl.classList.add('react');
+  } catch { /* the verdict below still renders */ }
   const v = $('verdict');
   v.className = `verdict ${report.verdict}`;
   v.textContent = report.verdict;
